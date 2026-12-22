@@ -1,417 +1,440 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>国家开发银行助学贷款</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>个人信息</title>
   <style>
+    :root {
+      --font-cn: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-num: "PingFang SC", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background-color: #e6e9ef;
+    html, body {
+      font-family: var(--font-cn);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
+      background-color: #f4f4f4;
+      color: #2b2b2b;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
-      min-height: 100vh;
     }
 
-    /* 模拟手机屏幕容器 */
-    .phone-container {
+    .mobile-container {
       width: 100%;
-      max-width: 414px;
-      background-color: #f3f5f8;
+      max-width: 480px;
+      background-color: #ffffff;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
     }
 
-    /* 顶部蓝底导航栏 */
-    .top-header {
-      background-color: #2d63c8;
-      color: #ffffff;
-    }
-
-    .nav-bar {
+    /* 顶部导航栏（无状态栏） */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 50px;
+      background-color: #ffffff;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      height: 52px;
-      padding: 0 14px;
+      justify-content: center;
+      border-bottom: 1px solid #f3f3f3;
     }
 
-    .nav-btn {
-      width: 32px;
-      height: 32px;
+    .back-btn {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      color: #555;
+      background: none;
+      border: none;
     }
 
-    .nav-title {
-      font-size: 18px;
+    .header-title {
+      font-size: 17.5px;
       font-weight: 500;
-      letter-spacing: 0.5px;
+      color: #262626;
+      letter-spacing: 0;
+      line-height: 1.2;
+      outline: none;
     }
 
-    /* 主内容区域 */
-    .main-content {
-      flex: 1;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* 白色卡片通用样式 */
+    /* 列表卡片 */
     .card {
       background-color: #ffffff;
-      border-radius: 6px;
-      overflow: hidden;
+      padding: 2px 18px 24px;
+      flex: 1;
     }
 
-    /* 顶部逾期警告条 */
-    .alert-banner {
-      background-color: #fdedee;
-      padding: 16px 16px;
+    .row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      min-height: 57px;
+      border-bottom: 1px solid #f3f3f3;
       gap: 12px;
     }
 
-    .alert-icon {
-      width: 36px;
-      height: 36px;
+    .label {
+      font-size: 15.5px;
+      font-weight: 400;
+      color: #585858;
+      letter-spacing: 0;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      outline: none;
+    }
+
+    .req {
+      color: #e0483e;
+      margin-left: 3px;
+      font-size: 13.5px;
+      font-weight: 400;
+      position: relative;
+      top: -1px;
+    }
+
+    /* 红色开关 */
+    .switch-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .switch-wrap input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      width: 52px;
+      height: 31px;
+      background-color: #e5e5ea;
+      border-radius: 999px;
+      position: relative;
+      transition: background-color 0.2s ease;
+    }
+
+    .switch-slider::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 27px;
+      height: 27px;
+      background-color: #ffffff;
       border-radius: 50%;
-      background-color: #ce252f;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
+      transition: transform 0.2s ease;
+    }
+
+    .switch-wrap input:checked + .switch-slider {
+      background-color: #d9433d;
+    }
+
+    .switch-wrap input:checked + .switch-slider::after {
+      transform: translateX(21px);
+    }
+
+    .control {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      text-align: right;
+      font-family: var(--font-cn);
+      font-size: 15.5px;
+      font-weight: 400;
+      color: #2b2b2b;
+      letter-spacing: 0;
+      line-height: 1.3;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .field-select {
+      cursor: pointer;
+    }
+
+    .num-font {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.15px;
+    }
+
+    .muted-val {
+      color: #a0a0a0;
+      transition: color 0.15s ease;
+    }
+
+    .muted-val:focus {
+      color: #2b2b2b;
+    }
+
+    .arrow {
+      width: 8.5px;
+      height: 8.5px;
+      border-top: 1.25px solid #b8b8b8;
+      border-right: 1.25px solid #b8b8b8;
+      transform: rotate(45deg);
+      margin-left: 10px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    input[type="date"] {
+      position: relative;
+      cursor: pointer;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* 户籍地址 */
+    .addr-block {
+      padding-top: 16px;
+    }
+
+    .addr-title {
+      font-size: 15.5px;
+      font-weight: 400;
+      color: #585858;
+      margin-bottom: 12px;
+    }
+
+    .addr-box {
+      background-color: #f6f6f6;
+      border-radius: 4px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .addr-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .addr-prefix {
+      font-size: 15px;
+      font-weight: 400;
+      color: #666666;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .alert-text h2 {
-      color: #ce252f;
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    .alert-text p {
-      color: #a85256;
-      font-size: 12.5px;
-    }
-
-    /* 逾期金额区域 */
-    .amount-section {
-      padding: 20px 16px 18px;
-      text-align: center;
-      border-bottom: 1px solid #f0f2f5;
-    }
-
-    .amount-label {
-      color: #444444;
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .amount-value {
-      color: #ce252f;
-      font-size: 46px;
-      font-weight: 700;
-      line-height: 1.2;
-      display: flex;
-      justify-content: center;
-      align-items: baseline;
-      margin-bottom: 8px;
-    }
-
-    .amount-value .currency {
-      font-size: 28px;
-      margin-right: 4px;
-      font-weight: 600;
-    }
-
-    .overdue-days {
-      color: #444444;
-      font-size: 15px;
-    }
-
-    .overdue-days span {
-      color: #ce252f;
-      font-weight: 700;
-      font-size: 17px;
-      margin: 0 2px;
-    }
-
-    /* 列表详情区域 */
-    .info-list {
-      padding: 16px 18px 8px;
-    }
-
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 15px;
-    }
-
-    .info-label {
-      color: #555555;
-    }
-
-    .info-value {
-      color: #333333;
-      font-weight: 400;
-    }
-
-    .status-badge {
-      background-color: #fdedee;
-      color: #ce252f;
-      font-size: 13px;
-      padding: 2px 10px;
-      border-radius: 12px;
-      font-weight: 500;
-    }
-
-    /* 按钮与链接区域 */
-    .action-area {
-      padding: 12px 18px 20px;
-      text-align: center;
-    }
-
-    .repay-btn {
+    .addr-region {
       width: 100%;
-      height: 46px;
-      background-color: #ce252f;
-      color: #ffffff;
       border: none;
-      border-radius: 23px;
-      font-size: 17px;
-      font-weight: 500;
-      letter-spacing: 1px;
-      cursor: pointer;
-      margin-bottom: 16px;
-    }
-
-    .repay-btn:active {
-      background-color: #b51f28;
-    }
-
-    .plan-link {
-      display: inline-flex;
-      align-items: center;
-      color: #2d63c8;
+      outline: none;
+      background: transparent;
+      text-align: right;
+      font-family: var(--font-cn);
       font-size: 15px;
-      text-decoration: none;
-      font-weight: 500;
+      font-weight: 400;
+      color: #2b2b2b;
     }
 
-    /* 还款信息卡片 */
-    .card-header {
-      display: flex;
-      align-items: center;
-      padding: 14px 18px 10px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #222222;
-    }
-
-    .card-header::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 16px;
-      background-color: #2d63c8;
-      border-radius: 2px;
-      margin-right: 8px;
-    }
-
-    .repay-info-list {
-      padding: 4px 18px 12px;
-    }
-
-    .repay-info-list .info-row {
-      margin-bottom: 10px;
-    }
-
-    .total-amount {
-      color: #ce252f;
-      font-weight: 600;
-    }
-
-    /* 底部功能菜单栏 */
-    .bottom-menu {
-      display: flex;
-      align-items: center;
-      padding: 14px 0;
-    }
-
-    .menu-item {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: #444444;
-      font-size: 13px;
-      position: relative;
-    }
-
-    .menu-item:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 15%;
-      height: 70%;
-      width: 1px;
-      background-color: #eceff2;
+    .addr-detail {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-cn);
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #3a3a3a;
+      line-height: 1.45;
+      resize: none;
+      min-height: 22px;
     }
   </style>
 </head>
 <body>
-  <div class="phone-container">
-    <!-- 顶部蓝底导航栏 -->
-    <header class="top-header">
-      <div class="nav-bar">
-        <div class="nav-btn">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </div>
-        <div class="nav-title">国家开发银行助学贷款</div>
-        <div class="nav-btn">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 14v-2a9 9 0 0 1 18 0v2"></path>
-            <path d="M21 15a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5z"></path>
-            <path d="M3 15a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z"></path>
-            <path d="M19 17v1a3 3 0 0 1-3 3h-3"></path>
-          </svg>
-        </div>
-      </div>
+  <div class="mobile-container">
+    <header class="header">
+      <button class="back-btn" type="button" onclick="history.back()" aria-label="返回">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="header-title" contenteditable="true">个人信息</div>
     </header>
 
-    <!-- 主内容区域 -->
-    <main class="main-content">
-      <!-- 逾期主卡片 -->
-      <section class="card">
-        <div class="alert-banner">
-          <div class="alert-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M12 5V13" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
-              <circle cx="12" cy="18.2" r="1.9" fill="white"/>
-            </svg>
-          </div>
-          <div class="alert-text">
-            <h2>账户已逾期</h2>
-            <p>请尽快还款，避免产生更多逾期费用及不良影响</p>
+    <form class="card" autocomplete="off">
+      <div class="row">
+        <span class="label" contenteditable="true">查看完整数据</span>
+        <label class="switch-wrap">
+          <input type="checkbox" id="fullDataSwitch" checked />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="label" for="name">姓名<span class="req">*</span></label>
+        <div class="control">
+          <input class="field-input" id="name" type="text" value="王哲" placeholder="请输入姓名" />
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="idCard">身份证号<span class="req">*</span></label>
+        <div class="control">
+          <input class="field-input num-font" id="idCard" type="text" maxlength="18" value="" placeholder="请输入身份证号" />
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="nationality">国籍<span class="req">*</span></label>
+        <div class="control">
+          <input class="field-input" id="nationality" type="text" value="中国" placeholder="请输入国籍" />
+          <span class="arrow"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="idType">证件类型</label>
+        <div class="control">
+          <select class="field-select" id="idType">
+            <option value="居民身份证" selected>居民身份证</option>
+            <option value="护照">护照</option>
+            <option value="港澳居民来往内地通行证">港澳居民来往内地通行证</option>
+            <option value="台湾居民来往大陆通行证">台湾居民来往大陆通行证</option>
+          </select>
+          <span class="arrow"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="startDate">身份证有效起始日期<span class="req">*</span></label>
+        <div class="control">
+          <input class="field-input num-font" id="startDate" type="date" value="2024-01-29" />
+          <span class="arrow"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="endDate">身份证有效截止日期<span class="req">*</span></label>
+        <div class="control">
+          <input class="field-input num-font" id="endDate" type="date" value="2034-01-29" />
+          <span class="arrow"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="hukou">户口性质<span class="req">*</span></label>
+        <div class="control">
+          <select class="field-select" id="hukou">
+            <option value="农业户口" selected>农业户口</option>
+            <option value="非农业户口">非农业户口</option>
+            <option value="居民户口">居民户口</option>
+          </select>
+          <span class="arrow"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="ethnicity">民族<span class="req">*</span></label>
+        <div class="control">
+          <input class="field-input" id="ethnicity" type="text" value="汉族" placeholder="请输入民族" />
+          <span class="arrow"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="gender">性别<span class="req">*</span></label>
+        <div class="control">
+          <select class="field-select muted-val" id="gender">
+            <option value="男" selected>男</option>
+            <option value="女">女</option>
+          </select>
+          <span class="arrow"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="marital">婚姻状况<span class="req">*</span></label>
+        <div class="control">
+          <select class="field-select" id="marital">
+            <option value="未婚" selected>未婚</option>
+            <option value="已婚">已婚</option>
+            <option value="离异">离异</option>
+            <option value="丧偶">丧偶</option>
+          </select>
+          <span class="arrow"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="occupation">职业<span class="req">*</span></label>
+        <div class="control">
+          <input class="field-input muted-val" id="occupation" type="text" value="学生" placeholder="请输入职业" />
+          <span class="arrow"></span>
+        </div>
+      </div>
+
+      <div class="addr-block">
+        <div class="addr-title">户籍地址<span class="req">*</span></div>
+        <div class="addr-box">
+          <span class="addr-prefix">省、市、区</span>
+          <div class="control">
+            <input class="addr-region" id="region" type="text" value="安徽省 阜阳市 太和县" placeholder="请选择或输入省市区" />
+            <span class="arrow"></span>
           </div>
         </div>
-
-        <div class="amount-section">
-          <div class="amount-label">逾期金额</div>
-          <div class="amount-value">
-            <span class="currency">¥</span>5,000.00
-          </div>
-          <div class="overdue-days">逾期天数：<span>1</span>天</div>
+        <div class="addr-box">
+          <textarea class="addr-detail" id="detailAddr" rows="1" placeholder="请输入详细地址">安徽省太和县阮桥镇青春村委会吴寨170号</textarea>
         </div>
-
-        <div class="info-list">
-          <div class="info-row">
-            <span class="info-label">贷款合同编号</span>
-            <span class="info-value">DF2023*******1234</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">贷款类型</span>
-            <span class="info-value">国家助学贷款（生源地）</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">当前状态</span>
-            <span class="status-badge">逾期</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">应还款日</span>
-            <span class="info-value">2026年12月20日</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">逾期开始日</span>
-            <span class="info-value">2026年12月21日</span>
-          </div>
-        </div>
-
-        <div class="action-area">
-          <button class="repay-btn">立即还款</button>
-          <a href="javascript:void(0);" class="plan-link">
-            查看还款计划
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
-        </div>
-      </section>
-
-      <!-- 还款信息卡片 -->
-      <section class="card">
-        <div class="card-header">还款信息</div>
-        <div class="repay-info-list">
-          <div class="info-row">
-            <span class="info-label">应还本金</span>
-            <span class="info-value">¥ 5,000.00</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">应还利息</span>
-            <span class="info-value">¥ 0.00</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">合计应还</span>
-            <span class="info-value total-amount">¥ 5,000.00</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 底部功能导航卡片 -->
-      <section class="card bottom-menu">
-        <a href="javascript:void(0);" class="menu-item">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2d63c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="8" y1="13" x2="16" y2="13"></line>
-            <line x1="8" y1="17" x2="16" y2="17"></line>
-          </svg>
-          <span>还款明细</span>
-        </a>
-        <a href="javascript:void(0);" class="menu-item">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2d63c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-            <circle cx="8" cy="14" r="0.8" fill="#2d63c8"/>
-            <circle cx="12" cy="14" r="0.8" fill="#2d63c8"/>
-            <circle cx="16" cy="14" r="0.8" fill="#2d63c8"/>
-            <circle cx="8" cy="18" r="0.8" fill="#2d63c8"/>
-            <circle cx="12" cy="18" r="0.8" fill="#2d63c8"/>
-          </svg>
-          <span>还款计划</span>
-        </a>
-        <a href="javascript:void(0);" class="menu-item">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2d63c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-          <span>常见问题</span>
-        </a>
-      </section>
-    </main>
+      </div>
+    </form>
   </div>
+
+  <script>
+    const detailAddr = document.getElementById('detailAddr');
+    function resizeAddr() {
+      detailAddr.style.height = 'auto';
+      detailAddr.style.height = detailAddr.scrollHeight + 'px';
+    }
+    detailAddr.addEventListener('input', resizeAddr);
+    resizeAddr();
+  </script>
 </body>
 </html>
+```[cite: 2]
